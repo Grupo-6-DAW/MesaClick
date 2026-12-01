@@ -103,6 +103,14 @@ img {
   padding-left: 1.25rem;
 }
 
+#buscador-menu {
+  margin: 0.75rem 0;
+}
+
+#buscador-menu[hidden] {
+  display: none;
+}
+
 .grupo-campo {
   display: flex;
   flex-direction: column;
