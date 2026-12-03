@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>MesaClick | Inicio</title>
   <link rel="stylesheet" href="css/estilos.css">
 </head>
+
 <body>
   <header id="encabezado-principal">
     <a href="index.html" class="marca">MesaClick</a>
@@ -20,9 +22,11 @@
   <main class="contenedor">
     <section class="tarjeta">
       <h1>Pide desde tu mesa, sin esperas</h1>
-      <p>MesaClick es una aplicación web para restaurantes. El cliente elige su menú desde una tablet, el pedido llega directo a la cocina y puede ver el estado de su orden mientras espera.
+      <p>MesaClick es una aplicación web para restaurantes. El cliente elige su menú desde una tablet, el pedido llega
+        directo a la cocina y puede ver el estado de su orden mientras espera.
       </p>
-      <img src="img/mesaclick-banner.jpg" alt="Cliente haciendo su pedido desde una tablet en un restaurante" class="imagen-destacada">
+      <img src="img/mesaclick-banner.jpg" alt="Cliente haciendo su pedido desde una tablet en un restaurante"
+        class="imagen-destacada">
       <a href="formulario.html" class="boton-principal">Hacer mi pedido</a>
     </section>
 
@@ -36,26 +40,48 @@
         <li>Recibe tu comida en la mesa.</li>
       </ol>
     </section>
-      
+
     <section class="tarjeta" aria-labelledby="titulo-menu">
       <h2 id="titulo-menu">Menú</h2>
+      <p class="subtitulo-menu">Busca tu plato favorito por nombre o ingrediente.</p>
+
       <div id="buscador-menu" class="grupo-campo" hidden>
         <label for="buscar-plato">Buscar un plato</label>
-        <input type="search" id="buscar-plato" aria-controls="lista-platos">
+        <input type="search" id="buscar-plato" aria-controls="lista-platos" placeholder="Ej. Pollo, pasta, ensalada..."
+          autocomplete="off">
       </div>
-      <ul id="lista-platos" class="lista-base">
-        <li>Pollo a la plancha</li>
-        <li>Pasta con salsa de tomate</li>
-        <li>Ensalada de la casa</li>
+
+      <ul id="lista-platos" class="grid-menu">
+        <li class="tarjeta-plato">
+          <h3 class="nombre-plato">Pollo a la plancha</h3>
+          <p class="descripcion-plato">Pechuga de pollo sazonada a la plancha con vegetales salteados.</p>
+          <span class="precio-plato">$350</span>
+        </li>
+
+        <li class="tarjeta-plato">
+          <h3 class="nombre-plato">Pasta con salsa de tomate</h3>
+          <p class="descripcion-plato">Pasta al dente bañada en salsa de tomate artesanal y albahaca.</p>
+          <span class="precio-plato">$300</span>
+        </li>
+
+        <li class="tarjeta-plato">
+          <h3 class="nombre-plato">Ensalada de la casa</h3>
+          <p class="descripcion-plato">Mezcla de lechugas frescas, tomates cherry, crutones y aderezo especial.</p>
+          <span class="precio-plato">$250</span>
+        </li>
       </ul>
-      <p id="sin-resultados" role="status"></p>
+
+      <p id="sin-resultados" class="mensaje-vacio" role="status"></p>
     </section>
+
   </main>
+
   <footer id="pie-pagina">
     <p>&copy; 2026 MesaClick. Proyecto de Desarrollo de Aplicaciones Web (ISW-306).</p>
-    <p>Grupo 6 Daw</p>  
+    <p>Grupo 6 Daw</p>
   </footer>
-  
+
   <script src="js/app.js"></script>
 </body>
+
 </html>
