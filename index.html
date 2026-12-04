@@ -60,6 +60,84 @@
       </ul>
       <p id="sin-resultados" role="status"></p>
     </section>
+
+    <section id="galeria-mesaclick" class="tarjeta" aria-labelledby="titulo-galeria">
+      <div class="galeria-cabecera">
+        <h2 id="titulo-galeria">Galería MesaClick</h2>
+        <div id="filtros-galeria" role="group" aria-label="Filtrar galería por categoría">
+          <button type="button" class="filtro-galeria activo" data-categoria="todas">Todas</button>
+          <button type="button" class="filtro-galeria" data-categoria="platos">Platos</button>
+          <button type="button" class="filtro-galeria" data-categoria="ambiente">Ambiente</button>
+        </div>
+      </div>
+
+      <div id="visor-galeria" aria-live="polite">
+        <button type="button" id="btn-anterior" class="btn-galeria" data-accion="anterior" aria-label="Imagen anterior">&#10094;</button>
+        <figure class="visor-figura">
+          <img
+            id="imagen-principal"
+            src="img/plato-pollo.jpg"
+            alt="Pollo a la plancha servido con vegetales asados sobre mesa de madera"
+            data-indice-actual="0"
+          >
+          <figcaption id="pie-imagen">
+            <strong id="titulo-imagen">Pollo a la plancha</strong>
+            <span id="descripcion-imagen">Pechuga sellada a la plancha con hierbas frescas y vegetales asados.</span>
+          </figcaption>
+        </figure>
+        <button type="button" id="btn-siguiente" class="btn-galeria" data-accion="siguiente" aria-label="Siguiente imagen">&#10095;</button>
+      </div>
+
+      <div id="miniaturas-galeria" class="galeria-grid" role="list" aria-label="Miniaturas de la galería">
+        <button
+          type="button"
+          class="miniatura-item activa"
+          data-indice="0"
+          data-categoria="platos"
+          data-src="img/plato-pollo.jpg"
+          data-titulo="Pollo a la plancha"
+          data-descripcion="Pechuga sellada a la plancha con hierbas frescas y vegetales asados."
+        >
+          <img src="img/plato-pollo.jpg" alt="Pollo a la plancha servido con vegetales asados sobre mesa de madera" loading="lazy">
+        </button>
+
+        <button
+          type="button"
+          class="miniatura-item"
+          data-indice="1"
+          data-categoria="platos"
+          data-src="img/plato-pasta.jpg"
+          data-titulo="Pasta con salsa de tomate"
+          data-descripcion="Pasta artesanal bañada en salsa de tomate natural con hojas de albahaca."
+        >
+          <img src="img/plato-pasta.jpg" alt="Pasta con salsa de tomate y albahaca fresca en plato hondo crema" loading="lazy">
+        </button>
+
+        <button
+          type="button"
+          class="miniatura-item"
+          data-indice="2"
+          data-categoria="platos"
+          data-src="img/plato-ensalada.jpg"
+          data-titulo="Ensalada de la casa"
+          data-descripcion="Mezcla fresca de hojas verdes, tomates cherry, aguacate y vinagreta."
+        >
+          <img src="img/plato-ensalada.jpg" alt="Ensalada fresca de la casa con tomates cherry y aguacate" loading="lazy">
+        </button>
+
+        <button
+          type="button"
+          class="miniatura-item"
+          data-indice="3"
+          data-categoria="ambiente"
+          data-src="img/mesaclick-banner.jpg"
+          data-titulo="Experiencia en mesa"
+          data-descripcion="Consulta el menú digital desde la tablet de tu mesa y ordena al instante."
+        >
+          <img src="img/mesaclick-banner.jpg" alt="Mesa de restaurante con tablet mostrando el menú digital de MesaClick" loading="lazy">
+        </button>
+      </div>
+    </section>
   </main>
   <footer id="pie-pagina">
     <p>&copy; 2026 MesaClick. Proyecto de Desarrollo de Aplicaciones Web (ISW-306).</p>
