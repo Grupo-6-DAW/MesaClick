@@ -22,7 +22,6 @@ body {
   line-height: 1.5;
 }
 
-header,
 footer {
   background-color: var(--color-secundario);
   color: var(--color-superficie);
@@ -40,18 +39,6 @@ img {
 }
 
 /* Selectores de ID */
-#encabezado-principal {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-#menu-navegacion {
-  list-style: none;
-  display: flex;
-  gap: 1rem;
-}
-
 #formulario-pedido {
   display: flex;
   flex-direction: column;
@@ -67,22 +54,6 @@ img {
 .contenedor {
   max-width: 960px;
   margin: 0 auto;
-}
-
-.marca {
-  color: var(--color-superficie);
-  text-decoration: none;
-  font-weight: bold;
-  font-size: 1.25rem;
-}
-
-.enlace-nav {
-  color: var(--color-superficie);
-  text-decoration: none;
-}
-
-.enlace-nav.activo {
-  text-decoration: underline;
 }
 
 .tarjeta {

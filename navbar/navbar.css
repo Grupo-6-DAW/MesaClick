@@ -1,0 +1,76 @@
+/* Estilos del navbar de MesaClick */
+
+#encabezado-principal {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--color-secundario);
+  border-bottom: 3px solid var(--color-primario);
+  box-shadow: 0 4px 14px rgba(17, 24, 39, 0.15);
+  padding: 0.85rem 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+}
+
+.marca {
+  color: var(--color-superficie);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1.35rem;
+  letter-spacing: -0.02em;
+  display: inline-flex;
+  align-items: center;
+  transition: opacity 0.2s ease;
+}
+
+.marca span {
+  color: #fb923c;
+}
+
+.marca:hover {
+  opacity: 0.9;
+}
+
+#menu-navegacion {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.enlace-nav {
+  display: inline-block;
+  color: #e5e7eb;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+.enlace-nav:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+  color: var(--color-superficie);
+  transform: translateY(-1px);
+}
+
+.enlace-nav.activo {
+  background-color: var(--color-primario);
+  color: var(--color-superficie);
+  box-shadow: 0 2px 8px rgba(194, 65, 12, 0.35);
+}
+
+@media (max-width: 540px) {
+  #encabezado-principal {
+    justify-content: center;
+  }
+
+  #menu-navegacion {
+    width: 100%;
+    justify-content: center;
+  }
+}
