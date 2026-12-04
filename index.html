@@ -80,40 +80,67 @@
         <button type="button" id="btn-anterior" class="btn-galeria" data-accion="anterior"
           aria-label="Imagen anterior">&#10094;</button>
         <figure class="visor-figura">
-            alt="Mesa de restaurante con tablet mostrando el menú digital de MesaClick" data-indice-actual="0">
+          <img
+            id="imagen-principal"
+            src="img/mesaclick-banner.jpg"
+            alt="Mesa de restaurante con tablet mostrando el menú digital de MesaClick"
+            data-indice-actual="0"
+          >
           <figcaption id="pie-imagen">
             <strong id="titulo-imagen">Menú digital en mesa</strong>
-            <span id="descripcion-imagen">El cliente explora el menú desde la tablet de su mesa y realiza su pedido sin
-              esperas.</span>
+            <span id="descripcion-imagen">El cliente explora el menú desde la tablet de su mesa y realiza su pedido sin esperas.</span>
           </figcaption>
         </figure>
-        <button type="button" id="btn-siguiente" class="btn-galeria" data-accion="siguiente"
-          aria-label="Siguiente imagen">&#10095;</button>
+        <button type="button" id="btn-siguiente" class="btn-galeria" data-accion="siguiente" aria-label="Siguiente imagen">&#10095;</button>
       </div>
 
       <div id="miniaturas-galeria" class="galeria-grid" role="list" aria-label="Miniaturas de la galería">
-          data-categoria="producto" data-src="img/mesaclick-banner.jpg" data-titulo="Menú digital en mesa"
-          data-descripcion="El cliente explora el menú desde la tablet de su mesa y realiza su pedido sin esperas.">
-          <img src="img/mesaclick-banner.jpg"
-            alt="Mesa de restaurante con tablet mostrando el menú digital de MesaClick" loading="lazy">
+        <button
+          type="button"
+          class="miniatura-item activa"
+          data-indice="0"
+          data-categoria="producto"
+          data-src="img/mesaclick-banner.jpg"
+          data-titulo="Menú digital en mesa"
+          data-descripcion="El cliente explora el menú desde la tablet de su mesa y realiza su pedido sin esperas."
+        >
+          <img src="img/mesaclick-banner.jpg" alt="Mesa de restaurante con tablet mostrando el menú digital de MesaClick" loading="lazy">
         </button>
 
-          data-categoria="producto" data-src="img/producto-estado.jpg" data-titulo="Seguimiento en tiempo real"
-          data-descripcion="El comensal consulta el estado de su orden en la tablet mientras espera.">
-          <img src="img/producto-estado.jpg" alt="Tablet de MesaClick mostrando el estado de la orden en preparación"
-            loading="lazy">
+        <button
+          type="button"
+          class="miniatura-item"
+          data-indice="1"
+          data-categoria="producto"
+          data-src="img/producto-estado.jpg"
+          data-titulo="Seguimiento en tiempo real"
+          data-descripcion="El comensal consulta el estado de su orden en la tablet mientras espera."
+        >
+          <img src="img/producto-estado.jpg" alt="Tablet de MesaClick mostrando el estado de la orden en preparación" loading="lazy">
         </button>
 
-          data-categoria="producto" data-src="img/producto-cocina.jpg" data-titulo="Pedidos directos a cocina"
-          data-descripcion="Cada orden llega al instante a la pantalla de cocina organizada por número de mesa.">
-          <img src="img/producto-cocina.jpg" alt="Pantalla en cocina mostrando pedidos entrantes por mesa en MesaClick"
-            loading="lazy">
+        <button
+          type="button"
+          class="miniatura-item"
+          data-indice="2"
+          data-categoria="producto"
+          data-src="img/producto-cocina.jpg"
+          data-titulo="Pedidos directos a cocina"
+          data-descripcion="Cada orden llega al instante a la pantalla de cocina organizada por número de mesa."
+        >
+          <img src="img/producto-cocina.jpg" alt="Pantalla en cocina mostrando pedidos entrantes por mesa en MesaClick" loading="lazy">
         </button>
 
-          data-categoria="restaurante" data-src="img/producto-salon.jpg" data-titulo="Ambiente del restaurante"
-          data-descripcion="Salón equipado con tablets en cada mesa para una atención ágil y organizada.">
-          <img src="img/producto-salon.jpg" alt="Salón moderno de restaurante con mesas equipadas con tablets MesaClick"
-            loading="lazy">
+        <button
+          type="button"
+          class="miniatura-item"
+          data-indice="3"
+          data-categoria="restaurante"
+          data-src="img/producto-salon.jpg"
+          data-titulo="Ambiente del restaurante"
+          data-descripcion="Salón equipado con tablets en cada mesa para una atención ágil y organizada."
+        >
+          <img src="img/producto-salon.jpg" alt="Salón moderno de restaurante con mesas equipadas con tablets MesaClick" loading="lazy">
         </button>
       </div>
     </section>
