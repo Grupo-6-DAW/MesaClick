@@ -1,10 +1,13 @@
 document.addEventListener('DOMContentLoaded', () => {
   const formulario = document.getElementById('formulario-pedido');
-  const btnPedido = document.querySelector('.boton-principal');
+  const estado = document.getElementById('estado-pedido');
 
   function mostrarError(input, mensaje) {
     limpiarError(input);
     const spanError = document.createElement('span');
+    spanError.id = input.id + '-error';
+    input.setAttribute('aria-invalid', 'true');
+    input.setAttribute('aria-describedby', spanError.id);
     spanError.className = 'mensaje-error';
     spanError.textContent = mensaje;
     input.classList.add('input-error');
@@ -13,20 +16,23 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function limpiarError(input) {
     input.classList.remove('input-error');
+    input.removeAttribute('aria-invalid');
+    input.removeAttribute('aria-describedby');
     const errorPrevio = input.closest('.grupo-campo').querySelector('.mensaje-error');
     if (errorPrevio) {
       errorPrevio.remove();
     }
   }
 
-  btnPedido.addEventListener('click', () => {
+  formulario.addEventListener('submit', (evento) => {
+    evento.preventDefault();
+    estado.textContent = '';
     const mesaInput = document.getElementById('mesa');
     const platoSelect = document.getElementById('plato');
     const cantidadInput = document.getElementById('cantidad');
-    const observacionesInput = document.getElementById('observaciones');
+    const correoInput = document.getElementById('correo');
 
-    
-    [mesaInput, platoSelect, cantidadInput].forEach(limpiarError);
+    [mesaInput, platoSelect, cantidadInput, correoInput].forEach(limpiarError);
 
     let esValido = true;
 
@@ -50,24 +56,30 @@ document.addEventListener('DOMContentLoaded', () => {
       esValido = false;
     }
 
-    if (esValido) {
-      const nombrePlato = platoSelect.options[platoSelect.selectedIndex].text;
-      const observaciones = observacionesInput.value.trim() || 'Ninguna';
-
-      alert(
-        `Pedido registrado en MesaClick!\n\n` +
-        `Mesa: #${mesaValor}\n` +
-        `Plato: ${nombrePlato}\n` +
-        `Cantidad: ${cantidadValor}\n` +
-        `Observaciones: ${observaciones}`
-      );
-
-      formulario.reset();
+    const correo = correoInput.value.trim();
+    if (!correo) {
+      mostrarError(correoInput, 'Ingresa tu correo electrónico.');
+      esValido = false;
+    } else if (correoInput.validity.typeMismatch || !/@[^@\s]+\.[^@\s]+$/.test(correo)) {
+      mostrarError(correoInput, 'Ingresa un correo válido, por ejemplo, usuario@ejemplo.com.');
+      esValido = false;
     }
+
+    if (!esValido) {
+      formulario.querySelector('[aria-invalid="true"]').focus();
+      return;
+    }
+
+    const nombrePlato = platoSelect.options[platoSelect.selectedIndex].text;
+    estado.textContent = `Pedido de prueba confirmado. Mesa ${mesaValor}, ${nombrePlato}, cantidad ${cantidadValor}.`;
+    formulario.reset();
   });
 
-  ['mesa', 'plato', 'cantidad'].forEach(id => {
+  ['mesa', 'plato', 'cantidad', 'correo'].forEach(id => {
     const elemento = document.getElementById(id);
-    elemento.addEventListener('input', () => limpiarError(elemento));
+    elemento.addEventListener('input', () => {
+      limpiarError(elemento);
+      estado.textContent = '';
+    });
   });
 });
