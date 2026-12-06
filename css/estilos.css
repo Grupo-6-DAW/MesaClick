@@ -355,3 +355,15 @@ img {
     grid-template-columns: 1fr;
   }
 }
+.mensaje-error {
+  display: block;
+  color: #d93025;
+  font-size: 0.85rem;
+  margin-top: 4px;
+  font-weight: 500;
+}
+
+.input-error {
+  border: 1.5px solid #d93025 !important;
+  background-color: #fff8f8;
+}
